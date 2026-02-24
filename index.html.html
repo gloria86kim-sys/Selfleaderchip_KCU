@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>셀프리더십 자가진단 | 현대인의 자기관리</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700;900&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0f1e3c;
+    --deep: #1a2f5a;
+    --gold: #c9a84c;
+    --gold-light: #e8c96d;
+    --cream: #faf7f0;
+    --warm: #f0ebe0;
+    --text: #1a1a2e;
+    --muted: #6b7280;
+    --success: #2d6a4f;
+    --danger: #c0392b;
+    --border: rgba(201,168,76,0.25);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .site-header {
+    background: var(--navy);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 2px solid var(--gold);
+  }
+  .site-header .logo {
+    font-family: 'Noto Serif KR', serif;
+    color: var(--gold);
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+  .header-nav { display: flex; gap: 0.5rem; align-items: center; }
+  .btn-admin {
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 0.35rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-family: 'Noto Sans KR', sans-serif;
+    transition: all 0.2s;
+  }
+  .btn-admin:hover { background: var(--gold); color: var(--navy); }
+
+  /* MAIN WRAPPER */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* HERO SECTION */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--deep) 60%, #2a4080 100%);
+    padding: 5rem 2rem 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(201,168,76,0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 20%, rgba(255,255,255,0.03) 0%, transparent 50%);
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 0.3rem 1rem;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-family: 'Noto Serif KR', serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    color: #fff;
+    line-height: 1.3;
+    margin-bottom: 1rem;
+    position: relative;
+  }
+  .hero h1 span { color: var(--gold); }
+  .hero p {
+    color: rgba(255,255,255,0.65);
+    font-size: 0.95rem;
+    max-width: 500px;
+    margin: 0 auto;
+    line-height: 1.7;
+    position: relative;
+  }
+
+  /* FORM CONTAINER */
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+  }
+
+  /* PROFILE SECTION */
+  .section-card {
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 16px rgba(15,30,60,0.06);
+  }
+  .section-title {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid var(--gold);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .section-title::before {
+    content: '';
+    width: 4px;
+    height: 1.1rem;
+    background: var(--gold);
+    border-radius: 2px;
+    display: inline-block;
+  }
+
+  .profile-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-group label { font-size: 0.8rem; font-weight: 500; color: var(--muted); letter-spacing: 0.05em; }
+  .form-control {
+    padding: 0.6rem 0.85rem;
+    border: 1.5px solid #e0d9cc;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-family: 'Noto Sans KR', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  .form-control:focus { border-color: var(--gold); background: #fff; }
+
+  /* INSTRUCTIONS */
+  .instructions {
+    background: linear-gradient(135deg, var(--navy), var(--deep));
+    border-radius: 10px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.5rem;
+    color: rgba(255,255,255,0.85);
+    font-size: 0.85rem;
+    line-height: 1.8;
+    border-left: 4px solid var(--gold);
+  }
+  .instructions strong { color: var(--gold); }
+
+  /* SCALE LEGEND */
+  .scale-legend {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+  .scale-item {
+    background: var(--warm);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.35rem 0.7rem;
+    font-size: 0.75rem;
+    color: var(--text);
+  }
+  .scale-item strong { color: var(--navy); }
+
+  /* QUESTION TABLE */
+  .q-table { width: 100%; border-collapse: collapse; }
+  .q-table thead th {
+    background: var(--navy);
+    color: var(--gold);
+    padding: 0.75rem 1rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-align: left;
+  }
+  .q-table thead th:last-child { text-align: center; }
+  .q-table tbody tr { border-bottom: 1px solid var(--warm); transition: background 0.15s; }
+  .q-table tbody tr:hover { background: var(--warm); }
+  .q-table tbody tr:last-child { border-bottom: none; }
+
+  .q-num {
+    padding: 1rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-weight: 700;
+    width: 40px;
+    vertical-align: middle;
+  }
+  .q-text {
+    padding: 1rem 0.5rem;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    vertical-align: middle;
+    color: var(--text);
+  }
+  .q-score {
+    padding: 0.75rem 1rem;
+    text-align: center;
+    vertical-align: middle;
+    width: 180px;
+  }
+
+  .score-buttons {
+    display: flex;
+    gap: 4px;
+    justify-content: center;
+  }
+  .score-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    border: 1.5px solid #d0c8b8;
+    background: #fff;
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: 'Noto Sans KR', sans-serif;
+  }
+  .score-btn:hover { border-color: var(--gold); color: var(--navy); background: var(--warm); }
+  .score-btn.selected {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: var(--gold);
+  }
+
+  /* CATEGORY BADGE */
+  .cat-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 50px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .cat-A { background: #dbeafe; color: #1e40af; }
+  .cat-B { background: #d1fae5; color: #065f46; }
+  .cat-C { background: #fef3c7; color: #92400e; }
+  .cat-D { background: #fce7f3; color: #9d174d; }
+  .cat-E { background: #fee2e2; color: #991b1b; }
+  .cat-F { background: #ede9fe; color: #5b21b6; }
+
+  /* SUBMIT BUTTON */
+  .btn-submit {
+    width: 100%;
+    padding: 1rem 2rem;
+    background: linear-gradient(135deg, var(--navy), var(--deep));
+    color: var(--gold);
+    border: 2px solid var(--gold);
+    border-radius: 10px;
+    font-family: 'Noto Serif KR', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s;
+    margin-top: 1.5rem;
+    letter-spacing: 0.05em;
+  }
+  .btn-submit:hover {
+    background: var(--gold);
+    color: var(--navy);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(201,168,76,0.35);
+  }
+
+  /* PROGRESS BAR */
+  .progress-bar-wrapper {
+    background: var(--warm);
+    border-radius: 50px;
+    height: 8px;
+    margin-bottom: 1rem;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    border-radius: 50px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+  .progress-text { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.5rem; }
+
+  /* RESULTS PAGE */
+  .results-hero {
+    background: linear-gradient(135deg, var(--navy) 0%, #1a3a6e 100%);
+    padding: 3rem 2rem;
+    text-align: center;
+    border-bottom: 3px solid var(--gold);
+  }
+  .results-hero h2 {
+    font-family: 'Noto Serif KR', serif;
+    color: #fff;
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+  }
+  .results-hero p { color: rgba(255,255,255,0.6); font-size: 0.9rem; }
+
+  .results-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+  }
+
+  /* SCORE CARDS */
+  .score-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .score-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 1.25rem 1rem;
+    text-align: center;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 8px rgba(15,30,60,0.06);
+    position: relative;
+    overflow: hidden;
+  }
+  .score-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--gold);
+  }
+  .score-card-label {
+    font-size: 0.75rem;
+    color: var(--muted);
+    font-weight: 500;
+    margin-bottom: 0.4rem;
+    letter-spacing: 0.04em;
+  }
+  .score-card-value {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--navy);
+    line-height: 1;
+    margin-bottom: 0.25rem;
+  }
+  .score-card-max { font-size: 0.7rem; color: var(--muted); }
+  .score-card.total { border-color: var(--gold); }
+  .score-card.total .score-card-value { color: var(--gold); font-size: 2.4rem; }
+
+  /* CHART */
+  .chart-wrapper {
+    background: #fff;
+    border-radius: 12px;
+    padding: 2rem;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 16px rgba(15,30,60,0.06);
+    margin-bottom: 1.5rem;
+  }
+  .chart-wrapper canvas { max-height: 380px; }
+
+  /* REPORT SECTION */
+  .report-section {
+    background: #fff;
+    border-radius: 12px;
+    padding: 2rem;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 16px rgba(15,30,60,0.06);
+    margin-bottom: 1.5rem;
+  }
+  .report-item {
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--warm);
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+  .report-item:last-child { border-bottom: none; }
+  .report-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .report-icon.strength { background: #d1fae5; }
+  .report-icon.weakness { background: #fee2e2; }
+  .report-item-content h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.25rem; color: var(--navy); }
+  .report-item-content p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+  /* LEVEL INDICATOR */
+  .level-badge {
+    display: inline-block;
+    padding: 0.4rem 1.2rem;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+  }
+  .level-high { background: #d1fae5; color: #065f46; }
+  .level-mid { background: #fef3c7; color: #92400e; }
+  .level-low { background: #fee2e2; color: #991b1b; }
+
+  /* ACTION BUTTONS */
+  .action-btns {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+  }
+  .btn-action {
+    flex: 1;
+    min-width: 160px;
+    padding: 0.85rem 1.5rem;
+    border-radius: 10px;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 2px solid transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+  .btn-primary {
+    background: var(--navy);
+    color: var(--gold);
+    border-color: var(--navy);
+  }
+  .btn-primary:hover { background: var(--deep); transform: translateY(-1px); }
+  .btn-secondary {
+    background: #fff;
+    color: var(--navy);
+    border-color: var(--navy);
+  }
+  .btn-secondary:hover { background: var(--warm); }
+  .btn-gold {
+    background: var(--gold);
+    color: var(--navy);
+    border-color: var(--gold);
+  }
+  .btn-gold:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  /* ADMIN */
+  .admin-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+  }
+  .admin-header {
+    background: linear-gradient(135deg, var(--navy), var(--deep));
+    border-radius: 12px;
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    border: 1px solid var(--gold);
+  }
+  .admin-header h2 { font-family: 'Noto Serif KR', serif; color: var(--gold); font-size: 1.4rem; }
+  .admin-header p { color: rgba(255,255,255,0.6); font-size: 0.85rem; margin-top: 0.25rem; }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .stat-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 1.25rem;
+    border: 1px solid var(--border);
+    text-align: center;
+  }
+  .stat-card .val { font-family: 'Noto Serif KR', serif; font-size: 2rem; font-weight: 900; color: var(--navy); }
+  .stat-card .lbl { font-size: 0.75rem; color: var(--muted); margin-top: 0.25rem; }
+
+  .data-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+  .data-table thead th {
+    background: var(--navy);
+    color: var(--gold);
+    padding: 0.6rem 0.75rem;
+    text-align: left;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+  .data-table tbody tr { border-bottom: 1px solid var(--warm); }
+  .data-table tbody tr:hover { background: var(--warm); }
+  .data-table tbody td { padding: 0.65rem 0.75rem; color: var(--text); vertical-align: middle; }
+
+  /* LOGIN MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15,30,60,0.8);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-overlay.show { display: flex; }
+  .modal-box {
+    background: #fff;
+    border-radius: 16px;
+    padding: 2.5rem;
+    width: 360px;
+    max-width: 90vw;
+    border: 2px solid var(--gold);
+    text-align: center;
+  }
+  .modal-box h3 {
+    font-family: 'Noto Serif KR', serif;
+    color: var(--navy);
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+  }
+  .modal-box p { color: var(--muted); font-size: 0.85rem; margin-bottom: 1.5rem; }
+  .modal-box input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 2px solid #e0d9cc;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+    font-family: 'Noto Sans KR', sans-serif;
+    outline: none;
+  }
+  .modal-box input:focus { border-color: var(--gold); }
+  .modal-btns { display: flex; gap: 0.75rem; }
+  .modal-btns button { flex: 1; padding: 0.75rem; border-radius: 8px; font-family: 'Noto Sans KR', sans-serif; font-size: 0.9rem; font-weight: 700; cursor: pointer; border: 2px solid; transition: all 0.2s; }
+  .modal-btns .btn-confirm { background: var(--navy); color: var(--gold); border-color: var(--navy); }
+  .modal-btns .btn-confirm:hover { background: var(--deep); }
+  .modal-btns .btn-cancel { background: #fff; color: var(--muted); border-color: #e0d9cc; }
+  .modal-btns .btn-cancel:hover { background: var(--warm); }
+
+  /* PDF printable area */
+  #pdf-report { display: none; }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: var(--navy);
+    color: var(--gold);
+    padding: 0.85rem 1.5rem;
+    border-radius: 10px;
+    border: 1px solid var(--gold);
+    font-size: 0.9rem;
+    font-weight: 500;
+    z-index: 999;
+    transform: translateY(80px);
+    opacity: 0;
+    transition: all 0.3s;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  @media (max-width: 600px) {
+    .q-score { width: 130px; }
+    .score-btn { width: 24px; height: 24px; font-size: 0.72rem; }
+    .profile-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="logo">셀프리더십 진단 · KCU</div>
+  <div class="header-nav">
+    <button class="btn-admin" onclick="openAdminLogin()">🔐 관리자</button>
+  </div>
+</header>
+
+<!-- PAGE: SURVEY -->
+<div id="page-survey" class="page active">
+  <div class="hero">
+    <div class="hero-badge">Self-Leadership Assessment 2025</div>
+    <h1>현대인의 자기관리<br><span>셀프리더십 자가진단</span></h1>
+    <p>18개 문항으로 나의 셀프리더십 역량을 진단하고<br>맞춤형 피드백을 받아보세요.</p>
+  </div>
+
+  <div class="container">
+    <!-- PROFILE -->
+    <div class="section-card">
+      <div class="section-title">기본 정보</div>
+      <div class="profile-grid">
+        <div class="form-group">
+          <label>이름 (익명 가능)</label>
+          <input type="text" id="name" class="form-control" placeholder="홍길동">
+        </div>
+        <div class="form-group">
+          <label>연령</label>
+          <select id="age" class="form-control">
+            <option value="">선택하세요</option>
+            <option>10대</option>
+            <option>20대</option>
+            <option>30대</option>
+            <option>40대</option>
+            <option>50대</option>
+            <option>60대 이상</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>성별</label>
+          <select id="gender" class="form-control">
+            <option value="">선택하세요</option>
+            <option>남성</option>
+            <option>여성</option>
+            <option>기타</option>
+            <option>비공개</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>전공 / 소속</label>
+          <input type="text" id="major" class="form-control" placeholder="교육공학과">
+        </div>
+      </div>
+    </div>
+
+    <!-- INSTRUCTIONS -->
+    <div class="instructions">
+      <strong>📋 진단 방법</strong><br>
+      각 문항을 읽고 본인에게 해당하는 점수를 선택하세요.<br>
+      <strong>1</strong>-전혀 그렇지 않다 &nbsp;·&nbsp; <strong>2</strong>-대체로 그렇지 않다 &nbsp;·&nbsp;
+      <strong>3</strong>-보통이다 &nbsp;·&nbsp; <strong>4</strong>-대체로 그렇다 &nbsp;·&nbsp; <strong>5</strong>-매우 그렇다
+    </div>
+
+    <!-- PROGRESS -->
+    <div class="progress-text"><span id="answered-count">0</span> / 18 문항 완료</div>
+    <div class="progress-bar-wrapper"><div class="progress-bar-fill" id="progress-bar"></div></div>
+
+    <!-- QUESTIONS -->
+    <div class="section-card" style="padding: 0; overflow: hidden;">
+      <table class="q-table">
+        <thead>
+          <tr>
+            <th style="width:40px">No</th>
+            <th>문항</th>
+            <th style="width:180px; text-align:center">점수 선택</th>
+          </tr>
+        </thead>
+        <tbody id="question-body"></tbody>
+      </table>
+    </div>
+
+    <button class="btn-submit" onclick="submitSurvey()">📊 진단 결과 확인하기</button>
+  </div>
+</div>
+
+<!-- PAGE: RESULTS -->
+<div id="page-results" class="page">
+  <div class="results-hero">
+    <h2>🎯 진단 결과</h2>
+    <p id="result-subtitle">셀프리더십 역량 분석 리포트</p>
+  </div>
+
+  <div class="results-container">
+    <!-- SCORE CARDS -->
+    <div id="score-cards" class="score-cards"></div>
+
+    <!-- CHART -->
+    <div class="chart-wrapper">
+      <div class="section-title" style="margin-bottom:1.5rem">셀프리더십 요소별 분석</div>
+      <canvas id="radar-chart"></canvas>
+    </div>
+
+    <!-- ACTION BUTTONS -->
+    <div class="action-btns">
+      <button class="btn-action btn-secondary" onclick="showPage('survey')">🔄 다시 진단하기</button>
+      <button class="btn-action btn-primary" onclick="toggleReport()">📄 상세 보고서 보기</button>
+      <button class="btn-action btn-gold" onclick="downloadJPG()">🖼 JPG 다운로드</button>
+    </div>
+
+    <!-- REPORT -->
+    <div id="report-section" class="report-section" style="display:none;">
+      <div class="section-title">상세 피드백 리포트</div>
+      <div id="report-content"></div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE: ADMIN -->
+<div id="page-admin" class="page">
+  <div class="admin-container">
+    <div class="admin-header">
+      <div>
+        <h2>📊 관리자 대시보드</h2>
+        <p>학생 진단 결과 데이터 통합 현황</p>
+      </div>
+      <div style="display:flex;gap:0.75rem;flex-wrap:wrap">
+        <button class="btn-action btn-gold" onclick="exportCSV()" style="min-width:120px;padding:0.6rem 1rem">📥 CSV 내보내기</button>
+        <button class="btn-action btn-secondary" onclick="clearAllData()" style="min-width:120px;padding:0.6rem 1rem;color:#c0392b;border-color:#c0392b">🗑 데이터 초기화</button>
+        <button class="btn-action btn-secondary" onclick="showPage('survey')" style="min-width:100px;padding:0.6rem 1rem">← 돌아가기</button>
+      </div>
+    </div>
+
+    <div id="admin-stats" class="stats-grid"></div>
+
+    <div class="section-card" style="overflow-x:auto; padding: 0;">
+      <table class="data-table" id="admin-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>이름</th>
+            <th>연령</th>
+            <th>성별</th>
+            <th>전공</th>
+            <th>자기관찰</th>
+            <th>힌트전략</th>
+            <th>목표설정</th>
+            <th>자기보상</th>
+            <th>자기벌칙</th>
+            <th>연습</th>
+            <th>총점</th>
+            <th>레벨</th>
+            <th>제출일시</th>
+          </tr>
+        </thead>
+        <tbody id="admin-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN LOGIN MODAL -->
+<div class="modal-overlay" id="admin-modal">
+  <div class="modal-box">
+    <h3>🔐 관리자 로그인</h3>
+    <p>관리자 비밀번호를 입력하세요</p>
+    <input type="password" id="admin-pw" placeholder="비밀번호" onkeydown="if(event.key==='Enter')checkAdmin()">
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="closeAdminModal()">취소</button>
+      <button class="btn-confirm" onclick="checkAdmin()">확인</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- HIDDEN PDF CONTENT -->
+<div id="pdf-report"></div>
+
+<script>
+// ===================== DATA =====================
+const QUESTIONS = [
+  { no: 1,  text: '나는 작업 중 내가 하는 일의 방식을 지키고자 노력한다.', cat: 'A' },
+  { no: 2,  text: '나는 가끔 필요할 때 찾아볼 수 있도록 기억을 돕는 보조수단들(예: 포스트잇)을 사용하고 있다.', cat: 'B' },
+  { no: 3,  text: '내가 스스로 정한 구체적인 목적을 위해 일하고 있다.', cat: 'C' },
+  { no: 4,  text: '나는 일을 잘 끝내면 나 자신에게 호감이 생긴다.', cat: 'D' },
+  { no: 5,  text: '나는 제대로 일을 수행하지 못하면 스스로 위축 된다.', cat: 'E' },
+  { no: 6,  text: '나는 실제로 중요한 일을 하기 전에 가끔 연습을 한다.', cat: 'F' },
+  { no: 7,  text: '나는 보통 일을 어떻게 해야 하는지를 알고 있다.', cat: 'A' },
+  { no: 8,  text: '나는 일에 집중할 수 있도록 주변을 정돈하고자 노력한다.', cat: 'B' },
+  { no: 9,  text: '나는 나 자신만의 개인적인 목표가 있다.', cat: 'C' },
+  { no: 10, text: '나는 일을 성공적으로 끝내면 내가 좋아하는 무엇인가로 스스로 보상한다.', cat: 'D' },
+  { no: 11, text: '나는 일을 제대로 수행하지 못하면, 나 자신에게 가혹하게 구는 경향이 있다.', cat: 'E' },
+  { no: 12, text: '나는 중요한 행동을 실제로 하기 전에 반복해보는 것을 좋아한다.', cat: 'F' },
+  { no: 13, text: '나는 내가 일하고 있는 프로젝트의 진도를 지킨다.', cat: 'A' },
+  { no: 14, text: '나는 바람직한 행동을 가져올 사물과 사람들을 내 주변에 가까이 두고자 노력한다.', cat: 'B' },
+  { no: 15, text: '나는 일을 위해 목표를 세우는 편이다.', cat: 'C' },
+  { no: 16, text: '내게 주어진 일을 할 때, 그중에서 특히 스스로 내가 즐길 수 있는 부분이 있다면 그 자체가 보상이라고 생각한다.', cat: 'D' },
+  { no: 17, text: '나는 나의 실패와 관련하여 가끔 나 자신을 비판한다.', cat: 'E' },
+  { no: 18, text: '나는 실제로 도전에 직면하기 전에 가끔 미리 연습을 해 본다.', cat: 'F' },
+];
+
+const CATEGORIES = {
+  A: { name: '자기관찰', color: '#1e40af', bg: '#dbeafe', emoji: '👁', desc: '자신의 행동과 업무 방식을 지속적으로 모니터링하는 역량' },
+  B: { name: '힌트전략', color: '#065f46', bg: '#d1fae5', emoji: '📌', desc: '기억 보조수단과 환경 단서를 활용해 행동을 유도하는 전략' },
+  C: { name: '목표설정', color: '#92400e', bg: '#fef3c7', emoji: '🎯', desc: '구체적이고 의미 있는 목표를 스스로 수립하고 추구하는 역량' },
+  D: { name: '자기보상', color: '#9d174d', bg: '#fce7f3', emoji: '🏆', desc: '성취에 대해 스스로 긍정적 강화를 부여하는 능력' },
+  E: { name: '자기벌칙', color: '#991b1b', bg: '#fee2e2', emoji: '⚠', desc: '실패 시 자기 비판적 성찰을 통해 행동을 수정하는 경향' },
+  F: { name: '연습',    color: '#5b21b6', bg: '#ede9fe', emoji: '🔄', desc: '실제 상황 전 사전 연습과 리허설을 통한 준비 역량' },
+};
+
+const ADMIN_PASSWORD = 'dku2025!';
+let scores = {};
+let radarChart = null;
+let currentResult = null;
+
+// ===================== BUILD QUESTIONS =====================
+function buildQuestions() {
+  const tbody = document.getElementById('question-body');
+  QUESTIONS.forEach(q => {
+    const cat = CATEGORIES[q.cat];
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td class="q-num">${q.no}</td>
+      <td class="q-text">
+        ${q.text}
+        <span class="cat-badge cat-${q.cat}">${cat.name}</span>
+      </td>
+      <td class="q-score">
+        <div class="score-buttons" id="btns-${q.no}">
+          ${[1,2,3,4,5].map(s => `<button class="score-btn" data-q="${q.no}" data-s="${s}" onclick="selectScore(${q.no},${s})">${s}</button>`).join('')}
+        </div>
+      </td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function selectScore(qNo, score) {
+  scores[qNo] = score;
+  document.querySelectorAll(`#btns-${qNo} .score-btn`).forEach(btn => {
+    btn.classList.toggle('selected', parseInt(btn.dataset.s) === score);
+  });
+  updateProgress();
+}
+
+function updateProgress() {
+  const count = Object.keys(scores).length;
+  document.getElementById('answered-count').textContent = count;
+  document.getElementById('progress-bar').style.width = (count / 18 * 100) + '%';
+}
+
+// ===================== CALCULATE SCORES =====================
+function calcScores() {
+  const cats = { A: 0, B: 0, C: 0, D: 0, E: 0, F: 0 };
+  QUESTIONS.forEach(q => {
+    if (scores[q.no]) cats[q.cat] += scores[q.no];
+  });
+  const total = cats.A + cats.B + cats.C + cats.D + cats.F; // E 제외
+  return { ...cats, total };
+}
+
+// ===================== SUBMIT =====================
+function submitSurvey() {
+  const missing = QUESTIONS.filter(q => !scores[q.no]);
+  if (missing.length > 0) {
+    showToast(`⚠ ${missing.length}개 문항이 미응답입니다. 모든 문항에 응답해주세요.`);
+    // scroll to first missing
+    const firstMissingNo = missing[0].no;
+    document.querySelector(`#btns-${firstMissingNo}`).scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+
+  const result = calcScores();
+  const profile = {
+    name: document.getElementById('name').value || '익명',
+    age: document.getElementById('age').value || '미입력',
+    gender: document.getElementById('gender').value || '미입력',
+    major: document.getElementById('major').value || '미입력',
+  };
+
+  currentResult = { ...result, ...profile, timestamp: new Date().toLocaleString('ko-KR') };
+  saveToStorage(currentResult);
+  showResults(currentResult);
+}
+
+// ===================== RESULTS =====================
+function showResults(result) {
+  showPage('results');
+  document.getElementById('result-subtitle').textContent = `${result.name} · ${result.major} · ${result.age} ${result.gender}`;
+
+  // Score cards
+  const cardContainer = document.getElementById('score-cards');
+  cardContainer.innerHTML = '';
+  ['A','B','C','D','E','F'].forEach(cat => {
+    const c = CATEGORIES[cat];
+    const score = result[cat];
+    const card = document.createElement('div');
+    card.className = 'score-card';
+    card.innerHTML = `
+      <div class="score-card-label">${c.emoji} ${c.name}</div>
+      <div class="score-card-value">${score}</div>
+      <div class="score-card-max">/ 15점</div>
+    `;
+    card.style.borderTop = `3px solid ${c.color}`;
+    cardContainer.appendChild(card);
+  });
+
+  // Total card
+  const level = result.total >= 55 ? '상' : result.total >= 40 ? '중' : '하';
+  const totalCard = document.createElement('div');
+  totalCard.className = 'score-card total';
+  totalCard.innerHTML = `
+    <div class="score-card-label">⭐ 총점 (E제외)</div>
+    <div class="score-card-value">${result.total}</div>
+    <div class="score-card-max">/ 75점 · 레벨 ${level}</div>
+  `;
+  cardContainer.appendChild(totalCard);
+
+  // Radar chart
+  if (radarChart) radarChart.destroy();
+  const ctx = document.getElementById('radar-chart').getContext('2d');
+  radarChart = new Chart(ctx, {
+    type: 'radar',
+    data: {
+      labels: ['자기관찰', '힌트전략', '목표설정', '자기보상', '자기벌칙', '연습'],
+      datasets: [{
+        label: '나의 점수',
+        data: ['A','B','C','D','E','F'].map(c => result[c]),
+        fill: true,
+        backgroundColor: 'rgba(201,168,76,0.18)',
+        borderColor: 'rgba(201,168,76,0.9)',
+        pointBackgroundColor: '#0f1e3c',
+        pointBorderColor: '#c9a84c',
+        pointHoverBackgroundColor: '#c9a84c',
+        pointRadius: 6,
+        pointHoverRadius: 8,
+        borderWidth: 2.5,
+      }, {
+        label: '기준점 (중간값)',
+        data: [9,9,9,9,9,9],
+        fill: false,
+        borderColor: 'rgba(100,120,180,0.4)',
+        borderDash: [5,5],
+        pointRadius: 0,
+        borderWidth: 1.5,
+      }]
+    },
+    options: {
+      responsive: true,
+      scales: {
+        r: {
+          min: 0, max: 15,
+          ticks: { stepSize: 3, font: { size: 11 }, color: '#6b7280' },
+          grid: { color: 'rgba(0,0,0,0.08)' },
+          angleLines: { color: 'rgba(0,0,0,0.08)' },
+          pointLabels: { font: { size: 13, weight: '600' }, color: '#0f1e3c' }
+        }
+      },
+      plugins: {
+        legend: { position: 'bottom', labels: { font: { size: 12 }, padding: 20 } },
+        tooltip: { callbacks: { label: ctx => ` ${ctx.dataset.label}: ${ctx.raw}점` } }
+      }
+    }
+  });
+
+  // Build report
+  buildReport(result, level);
+}
+
+function buildReport(result, level) {
+  const sorted = ['A','B','C','D','E','F'].map(c => ({ cat: c, score: result[c] })).sort((a,b) => b.score - a.score);
+  const strengths = sorted.slice(0, 2);
+  const weaknesses = [...sorted].reverse().slice(0, 2);
+
+  const levelClass = level === '상' ? 'level-high' : level === '중' ? 'level-mid' : 'level-low';
+  const levelText = level === '상' ? '🌟 셀프리더십 우수' : level === '중' ? '📈 셀프리더십 개발 중' : '💡 셀프리더십 성장 필요';
+  const levelDesc = level === '상'
+    ? '전반적으로 높은 자기관리 역량을 보유하고 있습니다. 지속적인 실천으로 강점을 더욱 발전시켜 보세요.'
+    : level === '중'
+    ? '기본적인 셀프리더십 역량을 갖추고 있으며, 부족한 영역을 집중적으로 개발하면 큰 성장을 이룰 수 있습니다.'
+    : '셀프리더십 역량 개발이 필요한 시점입니다. 작은 습관부터 시작하여 점진적으로 향상시켜 보세요.';
+
+  const tips = {
+    A: '매일 업무 일지나 자기 점검 루틴을 만들어 자신의 행동 패턴을 관찰하세요.',
+    B: '포스트잇, 할 일 앱, 캘린더 등 다양한 기억 보조 도구를 적극 활용하세요.',
+    C: 'SMART 목표 설정법을 적용해 구체적이고 측정 가능한 목표를 세워보세요.',
+    D: '작은 성취도 스스로 인정하고 칭찬하는 자기보상 습관을 만들어보세요.',
+    E: '자기비판보다는 성장 마인드셋으로 실패를 학습의 기회로 받아들이세요.',
+    F: '중요한 발표나 과제 전 시뮬레이션과 리허설 시간을 의식적으로 확보하세요.',
+  };
+
+  document.getElementById('report-content').innerHTML = `
+    <div style="margin-bottom:1.5rem">
+      <span class="level-badge ${levelClass}">${levelText}</span>
+      <p style="font-size:0.88rem;color:var(--muted);line-height:1.7">${levelDesc}</p>
+    </div>
+    <h4 style="font-size:0.85rem;letter-spacing:0.06em;color:var(--muted);margin-bottom:0.75rem">✅ 강점 영역</h4>
+    ${strengths.map(s => {
+      const c = CATEGORIES[s.cat];
+      return `<div class="report-item">
+        <div class="report-icon strength" style="background:${c.bg}">${c.emoji}</div>
+        <div class="report-item-content">
+          <h4 style="color:${c.color}">${c.name} (${s.score}/15점)</h4>
+          <p>${c.desc}<br><em>잘하고 있습니다! 이 강점을 다른 영역에도 활용해보세요.</em></p>
+        </div>
+      </div>`;
+    }).join('')}
+    <h4 style="font-size:0.85rem;letter-spacing:0.06em;color:var(--muted);margin:1.25rem 0 0.75rem">🔧 개발 필요 영역</h4>
+    ${weaknesses.map(w => {
+      const c = CATEGORIES[w.cat];
+      return `<div class="report-item">
+        <div class="report-icon weakness" style="background:${c.bg}">${c.emoji}</div>
+        <div class="report-item-content">
+          <h4 style="color:${c.color}">${c.name} (${w.score}/15점)</h4>
+          <p>${c.desc}<br><em>💡 개선 팁: ${tips[w.cat]}</em></p>
+        </div>
+      </div>`;
+    }).join('')}
+  `;
+}
+
+function toggleReport() {
+  const sec = document.getElementById('report-section');
+  sec.style.display = sec.style.display === 'none' ? 'block' : 'none';
+  sec.scrollIntoView({ behavior: 'smooth' });
+}
+
+// ===================== PDF =====================
+function downloadJPG() {
+  if (!currentResult) return;
+
+  const level = currentResult.total >= 55 ? '상' : currentResult.total >= 40 ? '중' : '하';
+  const levelClass = level === '상' ? '#065f46' : level === '중' ? '#92400e' : '#991b1b';
+  const levelBg = level === '상' ? '#d1fae5' : level === '중' ? '#fef3c7' : '#fee2e2';
+  const levelText = level === '상' ? '🌟 셀프리더십 우수 수준' : level === '중' ? '📈 셀프리더십 개발 중 수준' : '💡 셀프리더십 성장 필요 수준';
+  const levelDesc = level === '상'
+    ? '전반적으로 높은 자기관리 역량을 보유하고 있습니다. 지속적인 실천으로 강점을 더욱 발전시켜 보세요.'
+    : level === '중'
+    ? '기본적인 셀프리더십 역량을 갖추고 있으며, 부족한 영역을 집중적으로 개발하면 큰 성장을 이룰 수 있습니다.'
+    : '셀프리더십 역량 개발이 필요한 시점입니다. 작은 습관부터 시작하여 점진적으로 향상시켜 보세요.';
+
+  const tips = {
+    A: '매일 업무 일지나 자기 점검 루틴을 만들어 자신의 행동 패턴을 관찰하세요.',
+    B: '포스트잇, 할 일 앱, 캘린더 등 다양한 기억 보조 도구를 적극 활용하세요.',
+    C: 'SMART 목표 설정법을 적용해 구체적이고 측정 가능한 목표를 세워보세요.',
+    D: '작은 성취도 스스로 인정하고 칭찬하는 자기보상 습관을 만들어보세요.',
+    E: '자기비판보다는 성장 마인드셋으로 실패를 학습의 기회로 받아들이세요.',
+    F: '중요한 발표나 과제 전 시뮬레이션과 리허설 시간을 의식적으로 확보하세요.',
+  };
+
+  const sorted = ['A','B','C','D','E','F'].map(c => ({ cat: c, score: currentResult[c] })).sort((a,b) => b.score - a.score);
+  const strengths = sorted.slice(0, 2);
+  const weaknesses = [...sorted].reverse().slice(0, 2);
+
+  // Canvas로 직접 그려서 JPG 저장
+  const W = 800, PADDING = 40;
+  const canvas = document.createElement('canvas');
+  canvas.width = W;
+  // 높이는 내용에 따라 동적으로 계산
+  canvas.height = 1400;
+  const ctx = canvas.getContext('2d');
+
+  // 배경
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, W, canvas.height);
+
+  let y = 0;
+
+  // ── 헤더 ──
+  const hdrH = 110;
+  const grad = ctx.createLinearGradient(0, 0, W, hdrH);
+  grad.addColorStop(0, '#0f1e3c');
+  grad.addColorStop(1, '#1a3a6e');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, W, hdrH);
+  ctx.fillStyle = '#c9a84c';
+  ctx.fillRect(0, hdrH - 3, W, 3);
+
+  ctx.fillStyle = 'rgba(255,255,255,0.4)';
+  ctx.font = '12px Arial';
+  ctx.fillText('Self-Leadership Assessment 2025  ·  KCU', PADDING, 30);
+
+  ctx.fillStyle = '#c9a84c';
+  ctx.font = 'bold 26px Arial';
+  ctx.fillText('셀프리더십 자가진단 결과보고서', PADDING, 65);
+
+  ctx.fillStyle = 'rgba(255,255,255,0.5)';
+  ctx.font = '13px Arial';
+  ctx.fillText(`한국사이버대학교 · ${currentResult.timestamp}`, PADDING, 92);
+
+  y = hdrH + 28;
+
+  // ── 기본정보 ──
+  const infoItems = [['이름', currentResult.name], ['연령', currentResult.age], ['성별', currentResult.gender], ['전공', currentResult.major]];
+  const boxW = (W - PADDING * 2 - 12 * 3) / 4;
+  infoItems.forEach(([label, val], i) => {
+    const bx = PADDING + i * (boxW + 12);
+    ctx.fillStyle = '#faf7f0';
+    roundRect(ctx, bx, y, boxW, 60, 8);
+    ctx.fillStyle = '#faf7f0'; ctx.fill();
+    ctx.strokeStyle = '#e0d9cc'; ctx.lineWidth = 1; ctx.stroke();
+    ctx.fillStyle = '#6b7280'; ctx.font = '11px Arial';
+    ctx.textAlign = 'center';
+    ctx.fillText(label, bx + boxW / 2, y + 20);
+    ctx.fillStyle = '#0f1e3c'; ctx.font = 'bold 15px Arial';
+    ctx.fillText(val, bx + boxW / 2, y + 44);
+    ctx.textAlign = 'left';
+  });
+
+  // 총점 박스
+  const totBx = PADDING + 4 * (boxW + 12);
+  // (4개만 기본정보이므로 총점은 오른쪽에 별도로)
+  // 실제로는 5개 박스가 들어갈 공간이 없으므로 총점을 아래에 별도 배치
+  y += 76;
+
+  // 총점 배너
+  ctx.fillStyle = '#0f1e3c';
+  roundRect(ctx, PADDING, y, W - PADDING * 2, 52, 10);
+  ctx.fill();
+  ctx.fillStyle = '#c9a84c'; ctx.font = 'bold 13px Arial';
+  ctx.fillText('총점 (E 제외)', PADDING + 20, y + 20);
+  ctx.font = 'bold 28px Arial';
+  ctx.fillText(`${currentResult.total}`, PADDING + 20, y + 46);
+  ctx.fillStyle = 'rgba(255,255,255,0.4)'; ctx.font = '13px Arial';
+  ctx.fillText('/ 75점', PADDING + 70, y + 46);
+
+  // 레벨 텍스트
+  ctx.fillStyle = levelClass;
+  ctx.font = 'bold 16px Arial';
+  ctx.textAlign = 'right';
+  ctx.fillText(levelText, W - PADDING - 10, y + 24);
+  ctx.fillStyle = '#374151'; ctx.font = '12px Arial';
+  // 줄바꿈 처리
+  const words = levelDesc.split(' ');
+  let line = '', lY = y + 44;
+  words.forEach(w => {
+    const test = line + w + ' ';
+    if (ctx.measureText(test).width > 340 && line) {
+      ctx.fillText(line.trim(), W - PADDING - 10, lY);
+      line = w + ' '; lY += 16;
+    } else { line = test; }
+  });
+  ctx.fillText(line.trim(), W - PADDING - 10, lY);
+  ctx.textAlign = 'left';
+
+  y += 68;
+
+  // ── 요소별 점수 ──
+  ctx.fillStyle = '#0f1e3c';
+  roundRect(ctx, PADDING, y, W - PADDING * 2, 32, 6);
+  ctx.fill();
+  ctx.fillStyle = '#c9a84c'; ctx.font = 'bold 13px Arial';
+  ctx.fillText('■ 요소별 점수', PADDING + 14, y + 21);
+  y += 40;
+
+  const catKeys = ['A','B','C','D','E','F'];
+  const cW = (W - PADDING * 2 - 10 * 2) / 3;
+  const cH = 90;
+  catKeys.forEach((cat, i) => {
+    const col = i % 3, row = Math.floor(i / 3);
+    const cx = PADDING + col * (cW + 10);
+    const cy = y + row * (cH + 10);
+    const c = CATEGORIES[cat];
+    const score = currentResult[cat];
+    const pct = score / 15;
+
+    ctx.fillStyle = '#ffffff';
+    roundRect(ctx, cx, cy, cW, cH, 8);
+    ctx.fill();
+    ctx.strokeStyle = '#e0d9cc'; ctx.lineWidth = 1; ctx.stroke();
+
+    // 상단 컬러 바
+    ctx.fillStyle = c.color;
+    roundRectTop(ctx, cx, cy, cW, 5, 8);
+    ctx.fill();
+
+    ctx.fillStyle = '#6b7280'; ctx.font = '12px Arial'; ctx.textAlign = 'center';
+    ctx.fillText(`${c.emoji} ${c.name}`, cx + cW / 2, cy + 26);
+
+    ctx.fillStyle = '#0f1e3c'; ctx.font = 'bold 30px Arial';
+    ctx.fillText(String(score), cx + cW / 2, cy + 60);
+
+    ctx.fillStyle = '#9ca3af'; ctx.font = '11px Arial';
+    ctx.fillText(`/ 15점  (${Math.round(pct * 100)}%)`, cx + cW / 2, cy + 76);
+
+    // 프로그레스 바
+    ctx.fillStyle = '#f0ebe0';
+    roundRect(ctx, cx + 12, cy + 82, cW - 24, 5, 3);
+    ctx.fill();
+    ctx.fillStyle = c.color;
+    roundRect(ctx, cx + 12, cy + 82, (cW - 24) * pct, 5, 3);
+    ctx.fill();
+
+    ctx.textAlign = 'left';
+  });
+
+  y += 2 * (cH + 10) + 16;
+
+  // ── 강점 ──
+  ctx.fillStyle = '#0f1e3c';
+  roundRect(ctx, PADDING, y, W - PADDING * 2, 32, 6);
+  ctx.fill();
+  ctx.fillStyle = '#c9a84c'; ctx.font = 'bold 13px Arial';
+  ctx.fillText('■ 강점 영역', PADDING + 14, y + 21);
+  y += 40;
+
+  strengths.forEach(s => {
+    const c = CATEGORIES[s.cat];
+    ctx.fillStyle = '#ffffff';
+    roundRect(ctx, PADDING, y, W - PADDING * 2, 64, 8);
+    ctx.fill();
+    ctx.strokeStyle = c.color + '60'; ctx.lineWidth = 1; ctx.stroke();
+    ctx.fillStyle = c.color; ctx.fillRect(PADDING, y, 4, 64);
+
+    ctx.fillStyle = c.color; ctx.font = 'bold 14px Arial';
+    ctx.fillText(`${c.emoji} ${c.name}  (${s.score}/15점)`, PADDING + 16, y + 22);
+    ctx.fillStyle = '#374151'; ctx.font = '12px Arial';
+    ctx.fillText(c.desc, PADDING + 16, y + 42);
+    ctx.fillStyle = '#6b7280';
+    ctx.fillText('이 강점을 다른 영역에도 적극 활용해보세요.', PADDING + 16, y + 58);
+    y += 74;
+  });
+
+  // ── 개발 필요 ──
+  y += 6;
+  ctx.fillStyle = '#0f1e3c';
+  roundRect(ctx, PADDING, y, W - PADDING * 2, 32, 6);
+  ctx.fill();
+  ctx.fillStyle = '#c9a84c'; ctx.font = 'bold 13px Arial';
+  ctx.fillText('■ 개발 필요 영역', PADDING + 14, y + 21);
+  y += 40;
+
+  weaknesses.forEach(w => {
+    const c = CATEGORIES[w.cat];
+    ctx.fillStyle = '#fafafa';
+    roundRect(ctx, PADDING, y, W - PADDING * 2, 72, 8);
+    ctx.fill();
+    ctx.strokeStyle = c.color + '60'; ctx.lineWidth = 1; ctx.stroke();
+    ctx.fillStyle = c.color; ctx.fillRect(PADDING, y, 4, 72);
+
+    ctx.fillStyle = c.color; ctx.font = 'bold 14px Arial';
+    ctx.fillText(`${c.emoji} ${c.name}  (${w.score}/15점)`, PADDING + 16, y + 22);
+    ctx.fillStyle = '#374151'; ctx.font = '12px Arial';
+    ctx.fillText(c.desc, PADDING + 16, y + 42);
+    ctx.fillStyle = '#6b7280';
+    ctx.fillText(`💡 개선 팁: ${tips[w.cat]}`, PADDING + 16, y + 58, W - PADDING * 2 - 20);
+    y += 82;
+  });
+
+  // ── 푸터 ──
+  y += 12;
+  ctx.fillStyle = '#f0ebe0';
+  ctx.fillRect(0, y, W, 40);
+  ctx.fillStyle = '#c9a84c'; ctx.fillRect(0, y, W, 2);
+  ctx.fillStyle = '#9ca3af'; ctx.font = '11px Arial'; ctx.textAlign = 'center';
+  ctx.fillText('본 보고서는 KCU 한국사이버대학교 셀프리더십 진단 시스템에 의해 생성되었습니다.', W / 2, y + 26);
+  ctx.textAlign = 'left';
+
+  // 최종 높이 맞추기
+  const finalH = y + 40;
+  const finalCanvas = document.createElement('canvas');
+  finalCanvas.width = W;
+  finalCanvas.height = finalH;
+  finalCanvas.getContext('2d').drawImage(canvas, 0, 0);
+
+  // 다운로드
+  const safeName = (currentResult.name || 'result').replace(/\s/g, '');
+  const a = document.createElement('a');
+  a.download = `셀프리더십진단_${safeName}.jpg`;
+  a.href = finalCanvas.toDataURL('image/jpeg', 0.95);
+  a.click();
+  showToast('✅ JPG 다운로드가 완료되었습니다.');
+}
+
+// 캔버스 유틸
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + w - r, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h - r);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  ctx.lineTo(x + r, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+  ctx.lineTo(x, y + r);
+  ctx.quadraticCurveTo(x, y, x + r, y);
+  ctx.closePath();
+}
+function roundRectTop(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + w - r, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h);
+  ctx.lineTo(x, y + h);
+  ctx.lineTo(x, y + r);
+  ctx.quadraticCurveTo(x, y, x + r, y);
+  ctx.closePath();
+}
+
+// ===================== STORAGE =====================
+const STORAGE_KEY = 'selfleadership_results';
+
+function saveToStorage(result) {
+  const existing = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+  existing.push(result);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(existing));
+}
+
+function loadFromStorage() {
+  return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+}
+
+// ===================== ADMIN =====================
+function openAdminLogin() {
+  document.getElementById('admin-modal').classList.add('show');
+  document.getElementById('admin-pw').value = '';
+  setTimeout(() => document.getElementById('admin-pw').focus(), 100);
+}
+function closeAdminModal() {
+  document.getElementById('admin-modal').classList.remove('show');
+}
+function checkAdmin() {
+  const pw = document.getElementById('admin-pw').value;
+  if (pw === ADMIN_PASSWORD) {
+    closeAdminModal();
+    showAdminPage();
+  } else {
+    showToast('❌ 비밀번호가 올바르지 않습니다.');
+    document.getElementById('admin-pw').value = '';
+    document.getElementById('admin-pw').focus();
+  }
+}
+
+function showAdminPage() {
+  const data = loadFromStorage();
+  showPage('admin');
+
+  // Stats
+  const avg = arr => arr.length ? Math.round(arr.reduce((a,b)=>a+b,0)/arr.length*10)/10 : 0;
+  const totals = data.map(d => d.total);
+  const statsEl = document.getElementById('admin-stats');
+  statsEl.innerHTML = `
+    <div class="stat-card"><div class="val">${data.length}</div><div class="lbl">총 응답자</div></div>
+    <div class="stat-card"><div class="val">${avg(totals)}</div><div class="lbl">평균 총점 (E제외)</div></div>
+    <div class="stat-card"><div class="val">${data.filter(d=>d.total>=55).length}</div><div class="lbl">상 (55점 이상)</div></div>
+    <div class="stat-card"><div class="val">${data.filter(d=>d.total>=40&&d.total<55).length}</div><div class="lbl">중 (40-54점)</div></div>
+    <div class="stat-card"><div class="val">${data.filter(d=>d.total<40).length}</div><div class="lbl">하 (40점 미만)</div></div>
+    <div class="stat-card"><div class="val">${avg(['A','B','C','D','F'].map(c=>avg(data.map(d=>d[c]))))}</div><div class="lbl">평균 요소점수</div></div>
+  `;
+
+  // Table
+  const tbody = document.getElementById('admin-tbody');
+  if (data.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="14" style="text-align:center;padding:2rem;color:var(--muted)">아직 제출된 데이터가 없습니다.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = data.map((d, i) => {
+    const level = d.total >= 55 ? '상' : d.total >= 40 ? '중' : '하';
+    const lvColor = level === '상' ? '#065f46' : level === '중' ? '#92400e' : '#991b1b';
+    const lvBg = level === '상' ? '#d1fae5' : level === '중' ? '#fef3c7' : '#fee2e2';
+    return `<tr>
+      <td>${i+1}</td>
+      <td style="font-weight:600">${d.name}</td>
+      <td>${d.age}</td>
+      <td>${d.gender}</td>
+      <td>${d.major}</td>
+      <td style="text-align:center">${d.A}</td>
+      <td style="text-align:center">${d.B}</td>
+      <td style="text-align:center">${d.C}</td>
+      <td style="text-align:center">${d.D}</td>
+      <td style="text-align:center">${d.E}</td>
+      <td style="text-align:center">${d.F}</td>
+      <td style="text-align:center;font-weight:700;color:var(--navy)">${d.total}</td>
+      <td style="text-align:center"><span style="background:${lvBg};color:${lvColor};padding:2px 10px;border-radius:50px;font-size:0.75rem;font-weight:700">${level}</span></td>
+      <td style="color:var(--muted);font-size:0.78rem;white-space:nowrap">${d.timestamp}</td>
+    </tr>`;
+  }).join('');
+}
+
+function exportCSV() {
+  const data = loadFromStorage();
+  if (!data.length) { showToast('내보낼 데이터가 없습니다.'); return; }
+  const headers = ['번호','이름','연령','성별','전공','자기관찰','힌트전략','목표설정','자기보상','자기벌칙','연습','총점(E제외)','레벨','제출일시'];
+  const rows = data.map((d,i) => {
+    const level = d.total >= 55 ? '상' : d.total >= 40 ? '중' : '하';
+    return [i+1, d.name, d.age, d.gender, d.major, d.A, d.B, d.C, d.D, d.E, d.F, d.total, level, d.timestamp].join(',');
+  });
+  const csv = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = `셀프리더십진단결과_${new Date().toLocaleDateString('ko-KR')}.csv`;
+  a.click();
+  showToast('✅ CSV 파일이 다운로드되었습니다.');
+}
+
+function clearAllData() {
+  if (confirm('모든 학생 데이터를 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.')) {
+    localStorage.removeItem(STORAGE_KEY);
+    showAdminPage();
+    showToast('🗑 모든 데이터가 삭제되었습니다.');
+  }
+}
+
+// ===================== UTILS =====================
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  window.scrollTo(0, 0);
+  if (name === 'survey') {
+    scores = {};
+    updateProgress();
+    document.querySelectorAll('.score-btn').forEach(btn => btn.classList.remove('selected'));
+  }
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// INIT
+buildQuestions();
+</script>
+</body>
+</html>
